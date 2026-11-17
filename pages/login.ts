@@ -1,21 +1,26 @@
-import {Page, Locator} from '@playwright/test';
+import { Page} from 'playwright/test';
+export class Login{
+    page : Page
+    usernameInput 
+    passwordInput
+    submitButton
 
-export class LoginPage{
-     page:Page;
-     username : Locator;
-     password: Locator;
-     SignIn : Locator;
-
-    constructor (page:Page){
-        this.page= page;
-        this.username = page.getByPlaceholder("Enter your Username");
-        this. password = page.getByPlaceholder("Enter your Password");
-        this.SignIn = page.getByText('Sign In');
+    constructor(page: Page) {
+    this.page = page;
+   
+   this.usernameInput = page.getByPlaceholder('Username');
+   this.passwordInput = page.getByPlaceholder('Password');
+   
+   this.submitButton = page.getByRole('button', { name: 'Login' });
     }
-  async login(uname : string, pass : string){
-    await this.username.fill(uname);
-    await this.password.fill(pass);
-    await this.SignIn.click();
-  }
 
+    async Login(uname : string, password : string){
+      await this.usernameInput.waitFor({state: 'visible',timeout: 10000});
+      await this.passwordInput.waitFor({state: 'visible', timeout:10000})
+      await this.usernameInput.fill(uname);
+      await this.passwordInput.fill(password);
+      await this.submitButton.click();
+    }
+
+         
 }

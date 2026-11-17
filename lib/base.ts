@@ -1,19 +1,19 @@
 import {test, Page} from '@playwright/test';
-import {LoginPage} from '../pages/login';
+import {Login} from '../pages/login';
 
 export class BasePage{
 
     page : Page;
-    LoginObject : LoginPage;
+    LoginObject : Login;
     
     constructor(page : Page){
        this.page=page;
-       this.LoginObject = new LoginPage(this.page);
+       this.LoginObject = new Login(this.page);
     }
     
     async NavigatetoURL(){
-        this.page.goto('https://demo.applitools.com/');
-        this.LoginObject.login('admin', 'admin');
+        this.page.goto('https://www.saucedemo.com/');
+        this.LoginObject.Login('standard_user', 'secret_sauce');
     }
 
 }
