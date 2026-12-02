@@ -19,6 +19,8 @@ test ("Test Case 1", async ({page}) =>{
     const addItems = new addingItemsinCart(page);
     await addItems.AddToCartButton();
     await page.waitForTimeout(10000);
+    
+    
 
 
 });
