@@ -19,6 +19,9 @@ export default defineConfig({
   ],
 
   
+  use: {
+    testIdAttribute: 'data-test',
+  },
 
   
   /* Run tests in files in parallel */

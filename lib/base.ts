@@ -12,8 +12,8 @@ export class BasePage{
     }
     
     async NavigatetoURL(){
-        this.page.goto('https://www.saucedemo.com/');
-        this.LoginObject.Login('standard_user', 'secret_sauce');
+        await this.page.goto('https://www.saucedemo.com/');
+        await this.LoginObject.Login('standard_user', 'secret_sauce');
     }
 
 }
